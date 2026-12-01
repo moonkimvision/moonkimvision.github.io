@@ -4,13 +4,13 @@ title_ko: "오토터치 개인정보처리방침"
 title_en: "AutoTouch Privacy Policy"
 title: "AutoTouch Privacy Policy"
 permalink: /privacy/autoclick/
-date: 2026-11-07
+date: 2026-12-01
 lang: ko
 ---
 
 <div class="lang-ko" markdown="1">
 
-moonkimvision("회사", "저희")은 자동 클릭 앱 오토터치(이하 "서비스")을 무료로 제공합니다.
+moonkimvision("회사", "저희")은 자동 클릭 앱 오토터치(이하 "서비스")을 무료로 제공합니다. 광고를 없애는 선택 구독(광고 제거, 앱 안 결제)이 있습니다.
 
 본 페이지는 서비스 이용 시 개인정보의 수집·이용·공개에 관한 정책을 안내합니다.  
 서비스를 이용함으로써 본 정책에 동의하는 것으로 간주됩니다.
@@ -19,7 +19,7 @@ moonkimvision("회사", "저희")은 자동 클릭 앱 오토터치(이하 "서�
 
 ### 1. 수집하는 정보
 
-**저희는 의견 보내기에 직접 적은 이메일 주소를 빼면 이름·이메일·전화번호 같은 개인정보를 받지 않습니다.** 서비스에는 회원가입·로그인이 없습니다. 인터넷 연결은 홈 화면 하단 광고와 앱 이용 통계(4항), 사용자가 직접 보내는 의견에만 사용합니다.
+**저희는 의견 보내기에 직접 적은 이메일 주소를 빼면 이름·이메일·전화번호 같은 개인정보를 받지 않습니다.** 서비스에는 회원가입·로그인이 없습니다. 인터넷 연결은 홈 화면 하단 광고와 앱 이용 통계(4항), 광고 제거 구독 결제(4항), 사용자가 직접 보내는 의견에만 사용합니다.
 
 **기기 안에만 저장되는 정보**  
 사용자가 만든 클릭 스크립트(이름, 클릭·스와이프 위치와 시간 간격, 반복 횟수·시간)는 **기기 내부 저장소에만 저장**되며, 자동 클릭을 실행하는 데만 쓰입니다. 스크립트는 저희나 광고 회사에 보내지 않습니다.
@@ -53,7 +53,7 @@ moonkimvision("회사", "저희")은 자동 클릭 앱 오토터치(이하 "서�
 
 ---
 
-### 4. 광고와 이용 통계 (Google AdMob · Firebase Analytics)
+### 4. 광고, 이용 통계와 결제 (Google AdMob · Firebase Analytics · Google Play 결제)
 
 서비스는 홈 화면 하단 배너 광고를 위해 Google AdMob을 사용합니다. 광고는 앱 화면에만 표시되며, 조작 패널이나 다른 앱 화면 위에는 표시되지 않습니다. Google은 광고 게재·성과 측정·부정 행위 방지를 위해 다음 정보를 수집·처리할 수 있습니다.
 
@@ -76,6 +76,13 @@ Google의 데이터 처리 방식은 [Google 개인정보처리방침](https://p
 
 **화면 내용, 입력한 텍스트, 클릭 스크립트는 이용 통계에 들어가지 않으며 Google에 전달되지 않습니다.** 수집한 통계는 서비스 개선에만 쓰며 개인을 식별하는 데 쓰지 않습니다. Google의 처리 방식은 [Firebase 개인정보 보호 안내](https://firebase.google.com/support/privacy)를 참고하십시오. 기기 설정에서 광고 ID를 재설정하거나 삭제할 수 있습니다.
 
+**광고 제거 구독 결제 (Google Play)**  
+광고 제거 구독(월 자동 갱신)은 Google Play 결제로 처리됩니다. 결제 수단·이름·청구지 같은 결제 정보는 Google이 처리하며 저희는 받지 않습니다. 앱은 구독 중인지 확인하려고 Google Play에서 구매 상태(상품, 구매 토큰)를 받아 기기 안에만 기억합니다.
+
+- 구독하면 Firebase Analytics가 구매 사실(상품, 금액, 통화)을 이용 통계로 Google에 전송합니다.
+- 구독 해지와 환불은 Google Play 스토어 > 결제 및 정기 결제에서 할 수 있습니다.
+- Google Play의 처리 방식은 [Google 개인정보처리방침](https://policies.google.com/privacy)을 참고하십시오.
+
 ---
 
 ### 5. 이용자의 권리와 삭제 (GDPR · CCPA)
@@ -84,6 +91,7 @@ Google의 데이터 처리 방식은 [Google 개인정보처리방침](https://p
 - Google 계정에 저장된 백업은 Google 계정 설정에서 삭제할 수 있습니다.
 - 광고 관련 데이터는 위 4항의 방법으로 동의를 바꾸거나 광고 ID를 재설정해 관리할 수 있습니다.
 - 의견 보내기로 보낸 내용과 이메일 주소는 8항의 이메일로 삭제를 요청할 수 있으며, 요청이 없어도 처리한 뒤 1년 안에 지웁니다.
+- 구독·구매 내역은 Google Play가 관리하며, Google Play 스토어 > 결제 및 정기 결제에서 확인하고 해지할 수 있습니다.
 
 **저희는 개인정보를 판매하지 않습니다.**
 
@@ -111,7 +119,7 @@ Google의 데이터 처리 방식은 [Google 개인정보처리방침](https://p
 
 <div class="lang-en" markdown="1">
 
-moonkimvision ("we," "us," or "our") provides AutoTouch (오토터치), an automatic tapping app (the "Service"), free of charge.
+moonkimvision ("we," "us," or "our") provides AutoTouch (오토터치), an automatic tapping app (the "Service"), free of charge. An optional ad-removal subscription (in-app purchase) is available.
 
 This page explains our policies on the collection, use, and disclosure of personal information when you use the Service.  
 By using the Service, you agree to this policy.
@@ -120,7 +128,7 @@ By using the Service, you agree to this policy.
 
 ### 1. Information Collection and Use
 
-**Apart from an email address you choose to enter when sending feedback, we do not ask for personal information such as your name, email, or phone number.** The Service has no sign-up or login. It uses the internet only for the banner ad on the home screen, usage statistics (Section 4), and feedback you choose to send.
+**Apart from an email address you choose to enter when sending feedback, we do not ask for personal information such as your name, email, or phone number.** The Service has no sign-up or login. It uses the internet only for the banner ad on the home screen, usage statistics (Section 4), the ad-removal subscription purchase (Section 4), and feedback you choose to send.
 
 **Stored only on your device**  
 The click scripts you create (name, tap and swipe positions and delays, repeat count or duration) are **stored only on your device** and are used only to run your automation. Scripts are never sent to us or to ad providers.
@@ -154,7 +162,7 @@ When you choose to export, a script is saved as a JSON file to a location you pi
 
 ---
 
-### 4. Advertising and Analytics (Google AdMob · Firebase Analytics)
+### 4. Advertising, Analytics, and Payments (Google AdMob · Firebase Analytics · Google Play Billing)
 
 The Service uses Google AdMob to show a banner at the bottom of the home screen. Ads appear only on the app's own screens, never on the control panel or over other apps. Google may collect and process the following to serve and measure ads and to prevent fraud:
 
@@ -177,6 +185,13 @@ We use Google Firebase Analytics to understand how the app is used and to improv
 
 **Screen content, text you type, and your click scripts are never included in usage statistics and are never sent to Google.** We use these statistics only to improve the Service and not to identify you. For how Google handles this data, see [Privacy and Security in Firebase](https://firebase.google.com/support/privacy). You can reset or delete your advertising ID in your device settings.
 
+**Ad-Removal Subscription (Google Play Billing)**  
+The ad-removal subscription (renews monthly) is processed by Google Play Billing. Payment details such as your payment method, name, and billing address are handled by Google, and we do not receive them. To check whether you are subscribed, the app gets the purchase status (product and purchase token) from Google Play and keeps it only on your device.
+
+- When you subscribe, Firebase Analytics sends the purchase (product, price, and currency) to Google as usage statistics.
+- You can cancel the subscription or request a refund in Google Play Store > Payments & subscriptions.
+- For how Google Play handles this data, see the [Google Privacy Policy](https://policies.google.com/privacy).
+
 ---
 
 ### 5. Your Rights and Deletion (GDPR · CCPA)
@@ -185,6 +200,7 @@ We use Google Firebase Analytics to understand how the app is used and to improv
 - Backups stored in your Google account can be deleted in your Google account settings.
 - Advertising-related data can be managed by changing your consent or resetting your advertising ID as described in Section 4.
 - You can ask us to delete the feedback you sent and your email address by writing to the email in Section 8. Even without a request, we delete them within one year after handling them.
+- Your subscription and purchase history is managed by Google Play, where you can view and cancel it in Google Play Store > Payments & subscriptions.
 
 **We do not sell personal information.**
 
