@@ -19,7 +19,7 @@ moonkimvision("회사", "저희")은 폰을 LED 전광판처럼 쓰는 응원 �
 
 ### 1. 수집하는 정보
 
-**저희는 의견 보내기에 직접 적은 이메일 주소를 빼면 이름·이메일·전화번호 같은 개인정보를 받지 않으며, 사용자가 입력한 문구나 고른 사진을 서버로 보내지 않습니다.** 서비스에는 회원가입·로그인이 없습니다.
+**저희는 의견 보내기에 직접 적은 이메일 주소를 빼면 이름·이메일·전화번호 같은 개인정보와 결제 정보를 받지 않으며, 사용자가 입력한 문구나 고른 사진을 서버로 보내지 않습니다.** 서비스에는 회원가입·로그인이 없습니다.
 
 **기기 안에만 저장되는 정보**  
 아래 정보는 **기기 내부 저장소에만 저장**되며, 전광판을 보여 주는 데만 쓰입니다.
@@ -55,9 +55,9 @@ Google의 데이터 처리 방식은 [Google 개인정보처리방침](https://p
 
 ---
 
-### 3. 광고와 이용 통계 (Google AdMob · Firebase Analytics)
+### 3. 광고, 이용 통계와 결제 (Google AdMob · Firebase Analytics · Google Play 결제)
 
-서비스는 전면 광고를 위해 Google AdMob을 사용합니다. 광고는 전광판을 닫고 편집 화면으로 돌아올 때만 가끔 표시되며, **전광판을 켜 둔 동안에는 표시되지 않습니다.** Google은 광고 게재·성과 측정·부정 행위 방지를 위해 다음 정보를 수집·처리할 수 있습니다.
+서비스는 전면 광고를 위해 Google AdMob을 사용합니다. 광고는 전광판을 닫고 편집 화면으로 돌아올 때만 가끔 표시되며, **전광판을 켜 둔 동안에는 표시되지 않습니다.** 광고 제거 구독 중에는 광고가 표시되지 않습니다. Google은 광고 게재·성과 측정·부정 행위 방지를 위해 다음 정보를 수집·처리할 수 있습니다.
 
 - 광고 ID 등 기기 식별자
 - IP 주소와 이를 통한 대략적인 위치
@@ -78,6 +78,14 @@ Google의 데이터 처리 방식은 [Google 개인정보처리방침](https://p
 
 **전광판 문구와 설정은 이용 통계에 들어가지 않으며 Google에 전달되지 않습니다.** 수집한 통계는 서비스 개선에만 쓰며 개인을 식별하는 데 쓰지 않습니다. Google의 처리 방식은 [Firebase 개인정보 보호 안내](https://firebase.google.com/support/privacy)를 참고하십시오. 기기 설정에서 광고 ID를 재설정하거나 삭제할 수 있습니다.
 
+**광고 제거 구독 (Google Play 결제)**  
+광고 제거 구독(월 자동 갱신)은 원하는 사용자만 하는 선택 사항입니다. 구독할 때만 구매 내역(상품 ID, 구매 토큰, 구매 상태)이 Google Play 결제로 처리됩니다. 결제 수단·이름·청구지 같은 결제 정보는 Google이 처리하며, 저희는 받지 않고 개발자 서버로 보내지도 않습니다.
+
+- 앱은 구독 중인지 여부만 기기 안에 저장해 두고, 앱을 실행할 때마다 Google Play에서 다시 확인합니다. 그래서 앱을 지웠다 다시 설치해도 구독이 돌아옵니다.
+- 구독하면 Firebase Analytics가 구매 사실(상품, 금액, 통화)을 이용 통계로 Google에 전송합니다.
+- 구독 해지와 환불은 Google Play 스토어 > 결제 및 정기 결제 > 정기 결제에서 할 수 있습니다.
+- Google Play의 처리 방식은 [Google 개인정보처리방침](https://policies.google.com/privacy)을 참고하십시오.
+
 ---
 
 ### 4. 설정 코드 공유
@@ -95,7 +103,7 @@ Google의 데이터 처리 방식은 [Google 개인정보처리방침](https://p
 
 ### 6. 제3자 제공
 
-저희는 사용자의 정보를 판매하거나 제3자에게 제공하지 않습니다. 3항의 광고와 이용 통계(Google)를 제외하면 서비스에는 다른 분석·추적 도구, 비정상 종료 보고 도구가 포함되어 있지 않습니다. 다만 의견 보내기로 보낸 내용은 1항에서 설명한 대로 Google Firebase에 저장되고 AI 도구(Anthropic Claude)로 전달될 수 있습니다.
+저희는 사용자의 정보를 판매하거나 제3자에게 제공하지 않습니다. 3항의 광고와 이용 통계(Google)를 제외하면 서비스에는 다른 분석·추적 도구, 비정상 종료 보고 도구가 포함되어 있지 않습니다. 광고 제거 구독 결제는 3항에서 설명한 대로 Google Play가 처리합니다. 또한 의견 보내기로 보낸 내용은 1항에서 설명한 대로 Google Firebase에 저장되고 AI 도구(Anthropic Claude)로 전달될 수 있습니다.
 
 ---
 
@@ -105,6 +113,7 @@ Google의 데이터 처리 방식은 [Google 개인정보처리방침](https://p
 - 선수 얼굴 사진은 앱의 "선수 얼굴" > "사진 지우기"로, 문구와 설정은 앱에서 바로 고칠 수 있으며, 앱을 삭제하면 기기에 저장된 데이터도 함께 삭제됩니다.
 - Google 계정에 저장된 백업은 Google 계정 설정에서 삭제할 수 있습니다.
 - 광고 관련 데이터는 3항의 방법으로 동의를 바꾸거나 광고 ID를 재설정해 관리할 수 있습니다.
+- 광고 제거 구독은 Google Play 스토어 > 결제 및 정기 결제 > 정기 결제에서 해지할 수 있습니다.
 
 **저희는 개인정보를 판매하지 않습니다.**
 
@@ -119,6 +128,8 @@ Google의 데이터 처리 방식은 [Google 개인정보처리방침](https://p
 ### 9. 개인정보처리방침 변경
 
 본 방침은 수시로 업데이트될 수 있습니다. 변경 사항은 이 페이지에 게시합니다.
+
+시행일: 2026년 12월 2일
 
 ---
 
@@ -141,7 +152,7 @@ By using the Service, you agree to this policy.
 
 ### 1. Information Collection and Use
 
-**Apart from an email address you choose to enter when sending feedback, we do not ask for personal information such as your name, email, or phone number, and we never send the messages you type or the photos you pick to any server.** The Service has no sign-up or login.
+**Apart from an email address you choose to enter when sending feedback, we do not ask for personal information such as your name, email, or phone number or for payment details, and we never send the messages you type or the photos you pick to any server.** The Service has no sign-up or login.
 
 **Stored only on your device**  
 The following is **stored only on your device** and is used only to show your banner:
@@ -177,9 +188,9 @@ For how Google handles this data, see the [Google Privacy Policy](https://polici
 
 ---
 
-### 3. Ads and Analytics (Google AdMob · Firebase Analytics)
+### 3. Ads, Analytics, and Payments (Google AdMob · Firebase Analytics · Google Play Billing)
 
-The Service uses Google AdMob to show full-screen (interstitial) ads. An ad may appear now and then when you close the banner and return to the editor, and **never while your banner is on.** Google may collect and process the following to serve ads, measure their performance, and prevent fraud:
+The Service uses Google AdMob to show full-screen (interstitial) ads. An ad may appear now and then when you close the banner and return to the editor, and **never while your banner is on.** No ads are shown while you are subscribed to remove ads. Google may collect and process the following to serve ads, measure their performance, and prevent fraud:
 
 - Device identifiers such as the advertising ID
 - IP address and the approximate location derived from it
@@ -200,6 +211,14 @@ We use Google Firebase Analytics to understand how the app is used and to improv
 
 **Your banner text and settings are never included in usage statistics and are never sent to Google.** We use these statistics only to improve the Service and not to identify you. For how Google handles this data, see [Privacy and Security in Firebase](https://firebase.google.com/support/privacy). You can reset or delete your advertising ID in your device settings.
 
+**Ad-Removal Subscription (Google Play Billing)**  
+The ad-removal subscription (renews monthly) is optional. Only when you subscribe, your purchase history (product ID, purchase token, and purchase state) is processed by Google Play Billing. Payment details such as your payment method, name, and billing address are handled by Google; we do not receive them and they are never sent to a developer server.
+
+- The app keeps only whether you are subscribed on your device and checks it again with Google Play each time the app starts, so your subscription comes back even after you reinstall the app.
+- When you subscribe, Firebase Analytics sends the purchase (product, price, and currency) to Google as usage statistics.
+- You can cancel the subscription or request a refund in Google Play Store > Payments & subscriptions > Subscriptions.
+- For how Google Play handles this data, see the [Google Privacy Policy](https://policies.google.com/privacy).
+
 ---
 
 ### 4. Sharing a Settings Code
@@ -217,7 +236,7 @@ If Google backup is enabled on your device, Android may back up the app's data (
 
 ### 6. Sharing with Third Parties
 
-We do not sell or share your information with third parties. Apart from the ads and usage statistics (Google) in Section 3, the Service contains no other analytics or tracking tools and no crash reporting tools. However, feedback you send is stored on Google Firebase and may be passed to an AI tool (Anthropic Claude), as described in Section 1.
+We do not sell or share your information with third parties. Apart from the ads and usage statistics (Google) in Section 3, the Service contains no other analytics or tracking tools and no crash reporting tools. Payments for the ad-removal subscription are processed by Google Play, as described in Section 3. In addition, feedback you send is stored on Google Firebase and may be passed to an AI tool (Anthropic Claude), as described in Section 1.
 
 ---
 
@@ -227,6 +246,7 @@ We do not sell or share your information with third parties. Apart from the ads 
 - You can delete the player face photo in the app under "Player face" > "Remove photo," and edit your message and settings in the app at any time. Uninstalling the app also deletes the data stored on your device.
 - Backups stored in your Google account can be deleted in your Google account settings.
 - You can manage ad-related data by changing your consent or resetting your advertising ID as described in Section 3.
+- You can cancel the ad-removal subscription in Google Play Store > Payments & subscriptions > Subscriptions.
 
 **We do not sell personal information.**
 
@@ -241,6 +261,8 @@ The Service is not directed at children under 13. Parents or guardians with ques
 ### 9. Changes to This Privacy Policy
 
 We may update this policy from time to time. Any changes will be posted on this page.
+
+Effective date: December 2, 2026
 
 ---
 
