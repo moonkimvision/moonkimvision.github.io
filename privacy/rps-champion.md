@@ -42,6 +42,12 @@ moonkimvision("회사", "저희")은 가위바위보 챔피언 앱과 웹(이하
 **의견 보내기**  
 앱 안에서 의견을 보내면 쓴 내용, 선택해서 적은 이메일 주소, 앱 버전, 기기 모델, OS 버전, 언어 설정이 Google Firebase(Firestore) 서버로 전송되어 문의 확인과 답변, 앱 개선에만 쓰입니다. 기기나 사람을 알아볼 수 있는 식별자는 보내지 않습니다. 앱 개선 일감으로 삼을지 검토할 때는 쓴 내용이 AI 도구(Anthropic Claude)로 전달될 수 있습니다. 이때 이메일 주소와 전화번호는 가리고 보냅니다. 처리한 뒤 1년 안에 지웁니다.
 
+**광고 제거 구독 (선택, Google Play 결제)**  
+Android 앱은 광고 제거 월 구독(상품 ID `remove_ads`, 월 자동 갱신)을 판매합니다. 구독은 원하는 사용자만 하는 선택 사항이며, 구독할 때만 구독 상태 확인을 위해 구매 내역(구매 토큰, 상품, 구매 상태)이 Google Play 결제로 처리됩니다. 카드 번호 등 결제 정보는 Google이 처리하며 저희는 받지 않습니다. 앱은 '광고 숨김 여부'만 기기 안에 저장하고 이 정보를 서버로 보내지 않습니다.
+
+**이용 통계 (Google Firebase Analytics)**  
+Android 앱은 앱이 어떻게 쓰이는지 파악하고 개선하기 위해 Google Firebase Analytics를 사용합니다. 화면 보기·앱 실행 같은 기본 사용 이벤트, 기기·앱 정보(기기 모델, OS 버전, 앱 버전, 언어), 앱 인스턴스 ID와, 구독했을 때 구매 이벤트(`in_app_purchase`: 상품, 금액, 통화)가 Google로 전송됩니다.
+
 ---
 
 ### 2. 이용 목적
@@ -52,6 +58,8 @@ moonkimvision("회사", "저희")은 가위바위보 챔피언 앱과 웹(이하
 - 친구 맺기, 친구전, 초대 링크 처리
 - 부정 이용(같은 상대와의 반복 대전 등) 방지
 - 의견 보내기로 받은 문의 확인과 답변, 앱 개선
+- 광고 제거 구독 제공과 구독 상태 확인(구독 중 광고 숨김)
+- 이용 통계와 구매 이벤트 분석을 통한 앱 개선
 
 ---
 
@@ -71,7 +79,7 @@ moonkimvision("회사", "저희")은 가위바위보 챔피언 앱과 웹(이하
 
 ---
 
-### 4. 처리 위탁 및 국외 이전 (Google Firebase · AdMob · Anthropic)
+### 4. 처리 위탁 및 국외 이전 (Google Firebase · AdMob · Google Play 결제 · Firebase Analytics · Anthropic)
 
 서비스는 Google LLC의 Firebase를 사용해 정보를 저장·처리합니다.
 
@@ -109,7 +117,23 @@ Android 앱은 화면 하단 배너 광고를 위해 Google AdMob을 사용합�
 
 Google의 데이터 처리 방식은 [Google 파트너 사이트·앱 데이터 사용 방식](https://policies.google.com/technologies/partner-sites)을 참고하십시오.
 
-**광고 외의 분석·추적 도구는 사용하지 않으며, 개인정보를 판매하거나 광고 외의 목적으로 제3자에게 제공하지 않습니다.** 다만 의견 보내기로 보낸 내용은 위 표와 같이 AI 도구(Anthropic Claude)로 전달될 수 있습니다.
+**광고 제거 구독과 이용 통계 (Google Play 결제 · Firebase Analytics)**  
+Android 앱의 광고 제거 구독과 이용 통계는 아래와 같이 Google이 처리합니다.
+
+| 항목 | 내용 |
+|---|---|
+| 받는 자 | Google LLC (Google Play 결제, Firebase Analytics) |
+| 이전 항목 | 구매 내역(구매 토큰, 상품, 구매 상태), 기본 사용 통계와 구매 이벤트 |
+| 목적 | 앱 기능(구독 상태 확인, 광고 숨김)과 분석 |
+| 제3자 공유 | 하지 않음 (Google이 처리를 맡을 뿐 판매·공유하지 않음) |
+| 장소 | 미국 등 Google의 전 세계 서버 |
+| 시기·방법 | 구독할 때와 앱 사용 중 네트워크를 통해 전송 |
+| 보유 기간 | [Google 개인정보처리방침](https://policies.google.com/privacy)의 보관 기준을 따름 |
+
+- 구독 중에는 광고가 표시되지 않으며, 앱을 실행할 때마다 Google Play에서 구독 상태를 다시 확인합니다.
+- 구독 해지와 환불은 Google Play 스토어 > 결제 및 구독 > 구독에서 할 수 있습니다.
+
+**광고(AdMob)와 이용 통계(Firebase Analytics) 외의 분석·추적 도구는 사용하지 않으며, 개인정보를 판매하거나 제3자와 공유하지 않습니다. 광고 제거 구독 결제는 Google Play가 처리합니다.** 다만 의견 보내기로 보낸 내용은 위 표와 같이 AI 도구(Anthropic Claude)로 전달될 수 있습니다.
 
 ---
 
@@ -124,12 +148,13 @@ Google의 데이터 처리 방식은 [Google 파트너 사이트·앱 데이터 
 - 의견 보내기로 보낸 내용을 뺀 정보는 계정을 삭제할 때까지 보관합니다. 보낸 의견은 처리한 뒤 1년 안에 지웁니다.
 - **계정 삭제**: 로그인한 Google 계정 이메일로 아래 주소에 "계정 삭제"를 요청해 주십시오. 확인 후 지체 없이(늦어도 30일 이내) 프로필·대전 기록·친구 정보·로그인 정보를 삭제합니다.
 - 상대방의 전적에 남은 대전 결과와 지난 시즌의 최종 순위표는 게임 기록의 정확성을 위해 남기되, 닉네임과 프로필 사진을 지워 누구인지 알 수 없게 처리합니다.
+- 기기에 저장된 '광고 숨김 여부'는 앱을 지우면 함께 지워집니다. 계정을 삭제해도 구독은 자동으로 해지되지 않으니 Google Play 스토어 > 결제 및 구독 > 구독에서 해지해 주십시오.
 
 ---
 
 ### 7. 이용자의 권리 (개인정보 보호법 · GDPR · CCPA)
 
-이용자는 언제든지 자신의 개인정보 열람·정정·삭제·처리 정지를 요청할 수 있습니다. 닉네임은 앱에서 직접 바꿀 수 있고(30일에 한 번), 그 밖의 요청은 아래 이메일로 보내 주십시오. 광고와 관련된 데이터는 4항의 방법으로 동의를 바꾸거나 광고 ID를 재설정해 관리할 수 있습니다.
+이용자는 언제든지 자신의 개인정보 열람·정정·삭제·처리 정지를 요청할 수 있습니다. 닉네임은 앱에서 직접 바꿀 수 있고(30일에 한 번), 그 밖의 요청은 아래 이메일로 보내 주십시오. 광고와 관련된 데이터는 4항의 방법으로 동의를 바꾸거나 광고 ID를 재설정해 관리할 수 있습니다. 광고 제거 구독은 Google Play 스토어에서 언제든지 해지할 수 있습니다.
 
 ---
 
@@ -149,6 +174,8 @@ Google의 데이터 처리 방식은 [Google 파트너 사이트·앱 데이터 
 ### 10. 개인정보처리방침 변경
 
 본 방침은 수시로 업데이트될 수 있습니다. 변경 사항은 이 페이지에 게시합니다.
+
+시행일: 2026년 12월 2일
 
 ---
 
@@ -195,6 +222,12 @@ The Service uses only the INTERNET permission and, in the Android app, the adver
 **Send Feedback**  
 When you send feedback in the app, what you write, the email address you choose to enter, the app version, device model, OS version, and language setting are sent to Google Firebase (Firestore) servers and are used only to review and respond to your inquiry and to improve the app. We do not send any identifier that could recognize your device or you. When we review whether to make your feedback an app improvement task, what you write may be sent to an AI tool (Anthropic Claude). Email addresses and phone numbers are masked before it is sent. We delete this information within one year after handling it.
 
+**Ad-Removal Subscription (Optional, Google Play Billing)**  
+The Android app sells a monthly ad-removal subscription (product ID `remove_ads`, renews monthly). The subscription is optional. Only when you subscribe, your purchase history (purchase token, product, and purchase state) is processed by Google Play Billing to check your subscription status. Payment details such as your card number are handled by Google; we do not receive them. The app stores only whether ads should be hidden on your device and never sends this to a server.
+
+**Usage Statistics (Google Firebase Analytics)**  
+The Android app uses Google Firebase Analytics to understand how the app is used and to improve it. Basic usage events (such as screen views and app opens), device and app information (device model, OS version, app version, language), an app instance ID, and, if you subscribe, the purchase event (`in_app_purchase`: product, price, and currency) are sent to Google.
+
 ---
 
 ### 2. Purpose of Use
@@ -205,6 +238,8 @@ When you send feedback in the app, what you write, the email address you choose 
 - Friend connections, friend matches, and invite links
 - Preventing abuse (such as repeated matches against the same opponent)
 - Reviewing and responding to feedback you send, and improving the app
+- Providing the ad-removal subscription and checking its status (hiding ads while subscribed)
+- Improving the app through usage statistics and purchase event analysis
 
 ---
 
@@ -224,7 +259,7 @@ Do not use your real name, contact details, or other personal information in you
 
 ---
 
-### 4. Processors and International Transfer (Google Firebase · AdMob · Anthropic)
+### 4. Processors and International Transfer (Google Firebase · AdMob · Google Play Billing · Firebase Analytics · Anthropic)
 
 The Service stores and processes information using Firebase by Google LLC.
 
@@ -262,7 +297,23 @@ Users in the European Economic Area, the UK, and Switzerland are shown an ad pri
 
 For how Google handles this data, see [How Google uses information from sites or apps that use our services](https://policies.google.com/technologies/partner-sites).
 
-**Apart from advertising, we do not use analytics or tracking tools, and we do not sell personal information or provide it to third parties for any purpose other than advertising.** However, feedback you send may be passed to an AI tool (Anthropic Claude), as shown in the table above.
+**Ad-Removal Subscription and Usage Statistics (Google Play Billing · Firebase Analytics)**  
+In the Android app, the ad-removal subscription and usage statistics are processed by Google as follows.
+
+| Item | Details |
+|---|---|
+| Recipient | Google LLC (Google Play Billing, Firebase Analytics) |
+| Data | Purchase history (purchase token, product, and purchase state), basic usage statistics, and purchase events |
+| Purpose | App functionality (checking subscription status, hiding ads) and analytics |
+| Sharing with third parties | None (Google only processes it on our behalf; it is not sold or shared) |
+| Location | Google servers worldwide, including the United States |
+| When and how | Transmitted over the network when you subscribe and while you use the app |
+| Retention | As set out in the [Google Privacy Policy](https://policies.google.com/privacy) |
+
+- No ads are shown while you are subscribed, and the app checks your subscription again with Google Play each time it starts.
+- You can cancel the subscription or request a refund in Google Play Store > Payments & subscriptions > Subscriptions.
+
+**Apart from advertising (AdMob) and usage statistics (Firebase Analytics), we do not use analytics or tracking tools, and we do not sell or share personal information with third parties. Payments for the ad-removal subscription are processed by Google Play.** However, feedback you send may be passed to an AI tool (Anthropic Claude), as shown in the table above.
 
 ---
 
@@ -277,12 +328,13 @@ Results and invite links are shared through your device's share sheet (messaging
 - Apart from feedback you send, information is kept until you delete your account. Feedback is deleted within one year after handling.
 - **Account deletion**: email us at the address below from the Google account you sign in with and ask to "delete my account." After verification, we will delete your profile, match records, friend data, and sign-in data without delay (within 30 days at most).
 - Match results that remain in your opponents' histories and past seasons' final standings are kept for the accuracy of game records, but your nickname and profile photo are removed so you cannot be identified.
+- The "hide ads" status stored on your device is deleted when you uninstall the app. Deleting your account does not cancel your subscription automatically; please cancel it in Google Play Store > Payments & subscriptions > Subscriptions.
 
 ---
 
 ### 7. Your Rights (PIPA · GDPR · CCPA)
 
-You may request access to, correction of, deletion of, or suspension of processing of your personal information at any time. You can change your nickname in the app (once every 30 days); for other requests, contact us at the email below. Advertising-related data can be managed by changing your consent or resetting your advertising ID as described in Section 4.
+You may request access to, correction of, deletion of, or suspension of processing of your personal information at any time. You can change your nickname in the app (once every 30 days); for other requests, contact us at the email below. Advertising-related data can be managed by changing your consent or resetting your advertising ID as described in Section 4. You can cancel the ad-removal subscription in the Google Play Store at any time.
 
 ---
 
@@ -302,6 +354,8 @@ The Service is not directed at children under 14. If we learn that we have colle
 ### 10. Changes to This Privacy Policy
 
 We may update this policy from time to time. Any changes will be posted on this page.
+
+Effective date: December 2, 2026
 
 ---
 
