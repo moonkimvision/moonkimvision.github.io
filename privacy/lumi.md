@@ -4,7 +4,7 @@ title_ko: "루미 개인정보처리방침"
 title_en: "Lumi Privacy Policy"
 title: "Lumi Privacy Policy"
 permalink: /privacy/lumi/
-date: 2026-11-09
+date: 2026-12-02
 lang: ko
 ---
 
@@ -44,6 +44,9 @@ moonkimvision("회사", "저희")은 생리 주기 관리 앱 루미(이하 "서
 **의견 보내기**  
 앱 안에서 의견을 보내면 쓴 내용, 선택해서 적은 이메일 주소, 앱 버전, 기기 모델, OS 버전, 언어 설정이 Google Firebase(Firestore) 서버로 전송되어 문의 확인과 답변, 앱 개선에만 쓰입니다. 기기나 사람을 알아볼 수 있는 식별자는 보내지 않습니다. 앱 개선 일감으로 삼을지 검토할 때는 쓴 내용이 AI 도구(Anthropic Claude)로 전달될 수 있습니다. 이때 이메일 주소와 전화번호는 가리고 보냅니다. 처리한 뒤 1년 안에 지웁니다. 앱에 저장한 건강 기록은 의견에 자동으로 들어가지 않으니, 의견에 건강 정보를 적지 마십시오.
 
+**광고 제거 구독 (선택, Google Play 결제)**  
+서비스는 광고 제거 월 구독(상품 ID `lumi_remove_ads`, 월 자동 갱신)을 판매합니다. 구독은 원하는 사용자만 하는 선택 사항입니다. 구독 결제는 Google Play 결제 시스템이 처리하며, 카드 번호 등 결제 정보는 Google이 처리하고 저희는 받지 않습니다. 앱은 구독이 활성 상태인지(광고 숨김 여부)만 기기 안에 저장해 광고를 숨기는 데 쓰며, 이 정보를 서버로 보내지 않습니다. 구매가 이루어지면 Firebase Analytics가 구매 이벤트(in_app_purchase: 상품, 가격, 통화)를 자동으로 수집합니다(3항). 구독 해지는 Google Play 스토어 > 결제 및 구독 > 구독에서 할 수 있습니다.
+
 ---
 
 ### 2. 백업
@@ -75,6 +78,7 @@ Google의 데이터 처리 방식은 [Google 개인정보처리방침](https://p
 
 - 앱 인스턴스 ID, 광고 ID 등 기기 식별자
 - 앱 실행, 화면 이동, 사용 시간 같은 앱 사용 기록과 주요 기능을 사용했다는 사실(예: 기록 저장). 기능 이름만 보내고 내용은 보내지 않습니다.
+- 광고 제거 구독을 구매한 경우 구매 이벤트(in_app_purchase: 상품, 가격, 통화). Firebase Analytics가 자동으로 수집합니다.
 - 기기 모델, 운영체제 버전, 언어, 앱 버전, IP 주소로 추정한 국가·지역
 
 **생리일·증상·사랑일·체중·체온·메모 같은 기록 내용과 날짜는 이용 통계에 들어가지 않으며 Google에 전달되지 않습니다.** 수집한 통계는 서비스 개선에만 쓰며 개인을 식별하는 데 쓰지 않습니다. Google의 처리 방식은 [Firebase 개인정보 보호 안내](https://firebase.google.com/support/privacy)를 참고하십시오. 기기 설정에서 광고 ID를 재설정하거나 삭제할 수 있습니다.
@@ -83,7 +87,7 @@ Google의 데이터 처리 방식은 [Google 개인정보처리방침](https://p
 
 ### 4. 제3자 제공
 
-저희는 사용자의 정보를 판매하거나 제3자에게 제공하지 않습니다. 3항의 광고와 이용 통계(Google)를 제외하면 서비스에는 다른 분석·추적 도구가 포함되어 있지 않습니다. 다만 의견 보내기로 보낸 내용은 1항에서 설명한 대로 Google Firebase에 저장되고 AI 도구(Anthropic Claude)로 전달될 수 있습니다.
+저희는 사용자의 정보를 판매하거나 제3자에게 제공하지 않습니다. 3항의 광고·이용 통계와 1항의 Google Play 결제(Google)를 제외하면 서비스에는 다른 분석·추적 도구가 포함되어 있지 않습니다. 광고 제거 구독의 결제는 Google Play 결제가 처리합니다. 다만 의견 보내기로 보낸 내용은 1항에서 설명한 대로 Google Firebase에 저장되고 AI 도구(Anthropic Claude)로 전달될 수 있습니다.
 
 ---
 
@@ -99,6 +103,7 @@ Google의 데이터 처리 방식은 [Google 개인정보처리방침](https://p
 - Google 계정에 저장된 백업은 Google 계정 설정에서 삭제할 수 있습니다.
 - 광고 관련 데이터는 3항의 방법으로 동의를 바꾸거나 광고 ID를 재설정해 관리할 수 있습니다.
 - 의견 보내기로 보낸 내용의 삭제는 9항의 이메일로 요청할 수 있습니다.
+- 광고 제거 구독의 해지와 환불은 Google Play 스토어 > 결제 및 구독 > 구독에서 할 수 있습니다. 기기에 저장된 광고 숨김 여부는 앱을 지우면 함께 지워집니다.
 
 **저희는 개인정보를 판매하지 않습니다.**
 
@@ -160,6 +165,9 @@ The Service does not use location, contacts, photos, camera, or microphone permi
 **Send Feedback**  
 When you send feedback in the app, what you write, the email address you choose to enter, the app version, device model, OS version, and language setting are sent to Google Firebase (Firestore) servers and are used only to review and respond to your inquiry and to improve the app. We do not send any identifier that could recognize your device or you. When we review whether to make your feedback an app improvement task, what you write may be sent to an AI tool (Anthropic Claude). Email addresses and phone numbers are masked before it is sent. We delete this information within one year after handling it. Health records saved in the app are not included automatically, so please do not write health information in your feedback.
 
+**Remove Ads Subscription (optional, Google Play Billing)**  
+The Service offers a monthly Remove Ads subscription (product ID `lumi_remove_ads`, renews automatically each month). Subscribing is optional. Payments are processed by the Google Play Billing system; payment details such as card numbers are handled by Google and are never received by us. The app stores only whether the subscription is active (whether to hide ads) on your device and uses it to hide ads; this is never sent to any server. When a purchase is made, Firebase Analytics automatically collects the purchase event (in_app_purchase: product, price, currency) (Section 3). You can cancel the subscription in the Google Play Store > Payments & subscriptions > Subscriptions.
+
 ---
 
 ### 2. Backups
@@ -191,6 +199,7 @@ We use Google Firebase Analytics to understand how the app is used and to improv
 
 - Device identifiers such as the app instance ID and the advertising ID
 - App usage such as app opens, screen views, and time spent, and the fact that a main feature was used (for example, saving a log). Only the feature name is sent, never the content.
+- If you buy the Remove Ads subscription, the purchase event (in_app_purchase: product, price, currency), collected automatically by Firebase Analytics
 - Device model, operating system version, language, app version, and country or region estimated from the IP address
 
 **The content and dates of your logs, such as periods, symptoms, intimacy, weight, temperature, and notes are never included in usage statistics and are never sent to Google.** We use these statistics only to improve the Service and not to identify you. For how Google handles this data, see [Privacy and Security in Firebase](https://firebase.google.com/support/privacy). You can reset or delete your advertising ID in your device settings.
@@ -199,7 +208,7 @@ We use Google Firebase Analytics to understand how the app is used and to improv
 
 ### 4. Sharing
 
-We do not sell or share your information with third parties. Apart from the advertising and usage statistics (Google) in Section 3, the Service contains no other analytics or tracking tools. However, feedback you send is stored on Google Firebase and may be passed to an AI tool (Anthropic Claude), as described in Section 1.
+We do not sell or share your information with third parties. Apart from the advertising and usage statistics in Section 3 and Google Play Billing in Section 1 (Google), the Service contains no other analytics or tracking tools. Payments for the Remove Ads subscription are processed by Google Play Billing. However, feedback you send is stored on Google Firebase and may be passed to an AI tool (Anthropic Claude), as described in Section 1.
 
 ---
 
@@ -215,6 +224,7 @@ The Service's period, ovulation, and fertile window predictions and pregnancy ch
 - Backups stored in your Google account can be deleted in your Google account settings.
 - Advertising-related data can be managed by changing your consent or resetting your advertising ID as described in Section 3.
 - To delete feedback you have sent, email us at the address in Section 9.
+- You can cancel or request a refund for the Remove Ads subscription in the Google Play Store > Payments & subscriptions > Subscriptions. The ad-hiding flag stored on your device is deleted when you uninstall the app.
 
 **We do not sell personal information.**
 
