@@ -10,7 +10,7 @@ lang: ko
 
 <div class="lang-ko" markdown="1">
 
-moonkimvision("회사", "저희")은 냉장고 관리 앱 우리집 냉장고(이하 "서비스")를 무료로 제공합니다.
+moonkimvision("회사", "저희")은 냉장고 관리 앱 우리집 냉장고(이하 "서비스")를 무료로 제공합니다. 광고 제거 월 구독은 원하는 사용자만 하는 선택 사항입니다.
 
 본 페이지는 서비스 이용 시 개인정보의 수집·이용·공개에 관한 정책을 안내합니다.  
 서비스를 이용함으로써 본 정책에 동의하는 것으로 간주됩니다.
@@ -19,7 +19,7 @@ moonkimvision("회사", "저희")은 냉장고 관리 앱 우리집 냉장고(�
 
 ### 1. 수집하는 정보
 
-**혼자 쓰는 경우 모든 기록은 기기 안에만 저장되며, 회원가입·로그인이 필요 없습니다.** 기록을 서버로 보내는 것은 사용자가 직접 "냉장고 함께 쓰기"를 켰을 때뿐입니다 (2항). 화면 하단 광고와 이용 통계를 위해 Google AdMob·Firebase Analytics가 기기 정보를 처리합니다 (5항).
+**혼자 쓰는 경우 모든 기록은 기기 안에만 저장되며, 회원가입·로그인이 필요 없습니다.** 기록을 서버로 보내는 것은 사용자가 직접 "냉장고 함께 쓰기"를 켰을 때뿐입니다 (2항). 화면 하단 광고와 이용 통계를 위해 Google AdMob·Firebase Analytics가 기기 정보를 처리합니다 (5항). 광고 제거 구독을 할 때만 Google Play 결제가 구매 내역을 처리합니다 (아래와 5항).
 
 **기기 안에만 저장되는 정보**  
 아래 정보는 **기기 내부 저장소에만 저장**되며, 서비스 기능을 제공하는 데만 쓰입니다.
@@ -36,6 +36,9 @@ moonkimvision("회사", "저희")은 냉장고 관리 앱 우리집 냉장고(�
 "냉장고 함께 쓰기"의 로그인·동기화, 화면 하단 광고와 이용 통계(5항), 사용자가 직접 보내는 의견에 사용합니다.
 
 위치·연락처·마이크 권한은 사용하지 않으며, 알림을 보내지 않습니다.
+
+**광고 제거 구독 (선택, Google Play 결제)**  
+앱은 광고 제거 월 구독(상품 ID `ourfridge_remove_ads`, 월 자동 갱신)을 판매합니다. 구독할 때와 구독 상태를 확인할 때만 구매 내역(구매 토큰, 상품 ID, 구독 상태)이 Google Play 결제로 처리되며, 구독 중 광고를 숨기는 앱 기능에만 쓰입니다. 결제 수단·카드 정보는 Google Play가 처리하며 저희는 받지 않습니다. 앱은 '광고 숨김 여부'만 기기 안에 저장하고, 구매 내역이나 구독 정보를 개발자 서버로 보내지 않습니다.
 
 **의견 보내기**  
 앱 안에서 의견을 보내면 쓴 내용, 선택해서 적은 이메일 주소, 앱 버전, 기기 모델, OS 버전, 언어 설정이 Google Firebase(Firestore) 서버로 전송되어 문의 확인과 답변, 앱 개선에만 쓰입니다. 기기나 사람을 알아볼 수 있는 식별자는 보내지 않습니다. 앱 개선 일감으로 삼을지 검토할 때는 쓴 내용이 AI 도구(Anthropic Claude)로 전달될 수 있습니다. 이때 이메일 주소와 전화번호는 가리고 보냅니다. 처리한 뒤 1년 안에 지웁니다.
@@ -70,6 +73,7 @@ moonkimvision("회사", "저희")은 냉장고 관리 앱 우리집 냉장고(�
 - 구성원이 나가거나 계정을 삭제해도, 그 사람이 공유 냉장고에 올린 식품·사용 기록(이름 포함)은 다른 구성원을 위해 공유 냉장고가 닫힐 때까지 남습니다.
 - 함께 쓰기의 서버 정보는 공유 냉장고가 닫히거나 계정이 삭제될 때까지 보관됩니다. 의견 보내기로 보낸 내용은 처리한 뒤 1년 안에 지웁니다.
 - 앱을 설치하지 않고도 계정과 데이터 삭제를 요청할 수 있습니다. 아래 이메일로 로그인에 쓴 Google 계정 이메일을 보내 주시면 확인 후 삭제합니다.
+- **광고 제거 구독**: 기기에 저장된 '광고 숨김 여부'는 앱을 지우면 함께 지워집니다. 구독과 구매 기록은 Google Play가 관리합니다. 앱을 지우거나 계정을 삭제해도 구독은 자동으로 해지되지 않으니 Google Play 스토어 > 결제 및 구독 > 구독에서 해지해 주십시오.
 
 ---
 
@@ -101,10 +105,14 @@ moonkimvision("회사", "저희")은 냉장고 관리 앱 우리집 냉장고(�
 - 앱 인스턴스 ID, 광고 ID 등 기기 식별자
 - 앱 실행, 화면 이동, 사용 시간 같은 앱 사용 기록과 주요 기능을 사용했다는 사실(예: 식품 추가, 식품 사용·폐기). 기능 이름만 보내고 내용은 보내지 않습니다.
 - 기기 모델, 운영체제 버전, 언어, 앱 버전, IP 주소로 추정한 국가·지역
+- 광고 제거 구독을 했을 때 Firebase가 자동으로 기록하는 구매 이벤트(`in_app_purchase`: 상품, 금액, 통화)
 
 **식품 이름·메모 등 식품·장보기·식단·레시피 기록과 사진, 함께 쓰기 정보은 이용 통계에 들어가지 않으며 Google에 전달되지 않습니다.** 수집한 통계는 서비스 개선에만 쓰며 개인을 식별하는 데 쓰지 않습니다. Google의 처리 방식은 [Firebase 개인정보 보호 안내](https://firebase.google.com/support/privacy)를 참고하십시오.
 
-저희는 사용자의 정보를 판매하지 않으며, 위의 광고와 이용 통계를 제외하면 제3자에게 제공하지 않습니다. 광고와 이용 통계 외의 분석·추적 도구는 사용하지 않습니다. 다만 의견 보내기로 보낸 내용은 1항에서 설명한 대로 Google Firebase에 저장되고 AI 도구(Anthropic Claude)로 전달될 수 있습니다.
+**광고 제거 구독 (Google Play 결제)**  
+광고 제거 구독의 결제와 구독 관리는 Google Play가 처리합니다. 앱은 구독 상태 확인을 위해 Google Play 결제에서 구매 내역(구매 토큰, 상품 ID, 구독 상태)을 받아 처리하며, 앱을 실행할 때마다 Google Play에서 구독 상태를 다시 확인합니다. 구독 중에는 광고가 표시되지 않습니다. 구독 해지와 환불은 Google Play 스토어 > 결제 및 구독 > 구독에서 할 수 있습니다. Google Play의 처리 방식은 [Google 개인정보처리방침](https://policies.google.com/privacy)을 참고하십시오.
+
+저희는 사용자의 정보를 판매하지 않으며, 위의 광고와 이용 통계를 제외하면 제3자에게 제공하지 않습니다. 광고 제거 구독 결제는 Google Play가 처리합니다. 광고와 이용 통계 외의 분석·추적 도구는 사용하지 않습니다. 다만 의견 보내기로 보낸 내용은 1항에서 설명한 대로 Google Firebase에 저장되고 AI 도구(Anthropic Claude)로 전달될 수 있습니다.
 
 ---
 
@@ -114,6 +122,7 @@ moonkimvision("회사", "저희")은 냉장고 관리 앱 우리집 냉장고(�
 - 서버에 저장된 정보의 열람·정정·삭제는 3항의 방법이나 아래 이메일로 요청할 수 있습니다.
 - Google 계정에 저장된 백업은 Google 계정 설정에서 삭제할 수 있습니다.
 - 광고 관련 데이터는 5항의 방법으로 동의를 바꾸거나 광고 ID를 재설정해 관리할 수 있습니다.
+- 광고 제거 구독은 Google Play 스토어에서 언제든지 해지할 수 있습니다.
 
 **저희는 개인정보를 판매하지 않습니다.**
 
@@ -129,6 +138,8 @@ moonkimvision("회사", "저희")은 냉장고 관리 앱 우리집 냉장고(�
 
 본 방침은 수시로 업데이트될 수 있습니다. 변경 사항은 이 페이지에 게시합니다.
 
+시행일: 2026년 12월 2일
+
 ---
 
 ### 9. 문의
@@ -141,7 +152,7 @@ moonkimvision("회사", "저희")은 냉장고 관리 앱 우리집 냉장고(�
 
 <div class="lang-en" markdown="1">
 
-moonkimvision ("we," "us," or "our") provides Our Fridge, a fridge and pantry management app (the "Service"), free of charge.
+moonkimvision ("we," "us," or "our") provides Our Fridge, a fridge and pantry management app (the "Service"), free of charge. A monthly ad-removal subscription is optional.
 
 This page explains our policies on the collection, use, and disclosure of personal information when you use the Service.  
 By using the Service, you agree to this policy.
@@ -150,7 +161,7 @@ By using the Service, you agree to this policy.
 
 ### 1. Information Collection and Use
 
-**If you use the Service on your own, all your records stay on your device and no sign-up or login is needed.** Your records are sent to a server only when you turn on "Share your fridge" (Section 2). Google AdMob and Firebase Analytics process device information for the banner ad at the bottom of the screen and for usage statistics (Section 5).
+**If you use the Service on your own, all your records stay on your device and no sign-up or login is needed.** Your records are sent to a server only when you turn on "Share your fridge" (Section 2). Google AdMob and Firebase Analytics process device information for the banner ad at the bottom of the screen and for usage statistics (Section 5). Google Play Billing processes purchase history only if you buy the ad-removal subscription (below and Section 5).
 
 **Stored only on your device**  
 The following information is **stored only on your device** and is used only to provide the Service's features:
@@ -167,6 +178,9 @@ Photos come only from your device's camera app or the Android photo picker, as c
 Used for sign-in and sync in "Share your fridge", the banner ad at the bottom of the screen, usage statistics (Section 5), and feedback you choose to send.
 
 The Service does not use location, contacts, or microphone permissions, and it does not send notifications.
+
+**Ad-removal subscription (optional, Google Play Billing)**  
+The app sells a monthly ad-removal subscription (product ID `ourfridge_remove_ads`, renews monthly). Only when you subscribe and when the app checks your subscription status, your purchase history (purchase token, product ID, and subscription state) is processed by Google Play Billing, and it is used only for the app feature of hiding ads while you are subscribed. Payment methods and card details are handled by Google Play; we do not receive them. The app stores only whether ads should be hidden on your device and never sends purchase or subscription information to our servers.
 
 **Send Feedback**  
 When you send feedback in the app, what you write, the email address you choose to enter, the app version, device model, OS version, and language setting are sent to Google Firebase (Firestore) servers and are used only to review and respond to your inquiry and to improve the app. We do not send any identifier that could recognize your device or you. When we review whether to make your feedback an app improvement task, what you write may be sent to an AI tool (Anthropic Claude). Email addresses and phone numbers are masked before it is sent. We delete this information within one year after handling it.
@@ -201,6 +215,7 @@ Members of the same shared fridge can see each other's names and can view and ed
 - When a member leaves or deletes their account, the item records and history they added to a shared fridge (including their name) remain for the other members until that shared fridge is closed.
 - "Share your fridge" server data is kept until the shared fridge is closed or the account is deleted. Feedback you send is deleted within one year after handling.
 - You can also request deletion of your account and data without installing the app. Email us at the address below from, or including, the Google account email you signed in with, and we will delete it after verification.
+- **Ad-removal subscription**: The "hide ads" status stored on your device is deleted when you uninstall the app. Your subscription and purchase records are managed by Google Play. Uninstalling the app or deleting your account does not cancel your subscription; please cancel it in Google Play Store > Payments & subscriptions > Subscriptions.
 
 ---
 
@@ -232,10 +247,14 @@ We use Google Firebase Analytics to understand how the app is used and to improv
 - Device identifiers such as the app instance ID and the advertising ID
 - App usage such as app opens, screen views, and time spent, and the fact that a main feature was used (for example, adding an item, or using or discarding one). Only the feature name is sent, never the content.
 - Device model, operating system version, language, app version, and country or region estimated from the IP address
+- If you buy the ad-removal subscription, the purchase event Firebase records automatically (`in_app_purchase`: product, price, and currency)
 
 **Your item names, notes, and other item, shopping, meal plan, and recipe records, your photos, and your sharing information are never included in usage statistics and are never sent to Google.** We use these statistics only to improve the Service and not to identify you. For how Google handles this data, see [Privacy and Security in Firebase](https://firebase.google.com/support/privacy).
 
-We do not sell your information, and apart from the advertising and usage statistics above, we do not share it with third parties. We use no analytics or tracking tools other than advertising and usage statistics. However, feedback you send is stored on Google Firebase and may be passed to an AI tool (Anthropic Claude), as described in Section 1.
+**Ad-removal Subscription (Google Play Billing)**  
+Payments and subscription management for the ad-removal subscription are handled by Google Play. To check your subscription status, the app receives and processes your purchase history (purchase token, product ID, and subscription state) from Google Play Billing, and checks your subscription again with Google Play each time it starts. No ads are shown while you are subscribed. You can cancel the subscription or request a refund in Google Play Store > Payments & subscriptions > Subscriptions. For how Google Play handles this data, see the [Google Privacy Policy](https://policies.google.com/privacy).
+
+We do not sell your information, and apart from the advertising and usage statistics above, we do not share it with third parties. Payments for the ad-removal subscription are processed by Google Play. We use no analytics or tracking tools other than advertising and usage statistics. However, feedback you send is stored on Google Firebase and may be passed to an AI tool (Anthropic Claude), as described in Section 1.
 
 ---
 
@@ -245,6 +264,7 @@ We do not sell your information, and apart from the advertising and usage statis
 - You can access, correct, or delete information stored on the server as described in Section 3 or by emailing us.
 - Backups stored in your Google account can be deleted in your Google account settings.
 - Advertising-related data can be managed by changing your consent or resetting your advertising ID as described in Section 5.
+- You can cancel the ad-removal subscription in the Google Play Store at any time.
 
 **We do not sell personal information.**
 
@@ -259,6 +279,8 @@ The Service is not directed at children under 13. Parents or guardians with ques
 ### 8. Changes to This Privacy Policy
 
 We may update this policy from time to time. Any changes will be posted on this page.
+
+Effective date: December 2, 2026
 
 ---
 
