@@ -62,7 +62,10 @@ class VideoDownloaderPolicy(unittest.TestCase):
         for word in FIELDS + ("`app`", "미리보기", "동의", "쿠키", "토큰", "기기 식별자",
                               "이메일", "Firestore", "Claude", "매일", "30일", "Movies/몽땅",
                               "AdMob", "UMP", "구독", "Google Play", "만 13세",
-                              "moonkimvision@gmail.com"):
+                              "moonkimvision@gmail.com", "Firebase Analytics", "AD_ID",
+                              "video_downloader_premium", "전면 광고", "광고 개인정보 설정",
+                              "광고 ID를 재설정", "결제 및 정기 결제", "제목", "제3자 제공",
+                              ):
             with self.subTest(word=word):
                 self.assertIn(word, block)
 
@@ -71,14 +74,17 @@ class VideoDownloaderPolicy(unittest.TestCase):
         for word in FIELDS + ("`app`", "preview", "agree", "cookies", "tokens",
                               "device identifier", "Firestore", "Claude", "every day",
                               "30 days", "Movies/몽땅", "AdMob", "UMP", "subscription",
-                              "Google Play", "under 13", "moonkimvision@gmail.com"):
+                              "Google Play", "under 13", "moonkimvision@gmail.com",
+                              "Firebase Analytics", "AD_ID", "video_downloader_premium",
+                              "interstitial", "Ad privacy settings", "reset your advertising ID",
+                              "Payments & subscriptions", "titles"):
             with self.subTest(word=word):
                 self.assertIn(word, block)
 
     def test_no_other_app_leftovers(self):
         text = read()
         for word in ("티어리스트", "Tier List", "tierlist_remove_ads", "Riot", "관세",
-                     "의견 보내기", "Firebase Analytics"):
+                     "의견 보내기", "lumi_remove_ads"):
             with self.subTest(word=word):
                 self.assertNotIn(word, text)
 

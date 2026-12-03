@@ -19,7 +19,7 @@ moonkimvision("회사", "저희")은 몽땅 동영상 다운로더 앱(이하 "�
 
 ### 1. 수집하는 정보
 
-**저희는 개인정보를 직접 수집하지 않습니다.** 서비스에는 회원가입·로그인이 없고, 사용자가 동의하고 보내는 다운로드 실패 제보(2항) 외에는 회사 서버로 데이터를 보내지 않습니다. 다만 무료 서비스 운영을 위해 광고를 게재하며, 광고 제공업체(Google AdMob)가 아래 3항의 정보를 수집할 수 있습니다.
+**저희는 개인정보를 직접 수집하지 않습니다.** 서비스에는 회원가입·로그인이 없고, 사용자가 동의하고 보내는 다운로드 실패 제보(2항) 외에는 회사 서버로 데이터를 보내지 않습니다. 다만 무료 서비스 운영을 위해 광고를 게재하고 앱 개선을 위해 이용 통계를 쓰며, 광고 제공업체(Google AdMob)와 이용 통계 도구(Google Firebase Analytics)가 아래 3항의 정보를 수집할 수 있습니다.
 
 **받은 영상**  
 받은 영상은 **기기의 `Movies/몽땅` 폴더에만 저장**되며, 회사 서버나 다른 곳으로 업로드·전송하지 않습니다. 받은 영상은 사용자가 직접 지우기 전까지 그 폴더에 남습니다.
@@ -30,6 +30,9 @@ moonkimvision("회사", "저희")은 몽땅 동영상 다운로더 앱(이하 "�
 **알림 (POST_NOTIFICATIONS) · 백그라운드 다운로드 (FOREGROUND_SERVICE)**  
 앱을 닫아도 다운로드가 이어지도록 하고, 진행 상황과 완료를 알림으로 보여 주는 데만 씁니다.
 
+**인터넷 (INTERNET) · 광고 ID (AD_ID)**  
+영상을 받고, 광고를 불러오고, 이용 통계를 보내는 데(3항)만 씁니다.
+
 **공유로 받은 링크**  
 다른 앱에서 "공유"로 보낸 링크는 영상을 찾는 데만 쓰며 회사로 보내지 않습니다.
 
@@ -37,7 +40,7 @@ moonkimvision("회사", "저희")은 몽땅 동영상 다운로더 앱(이하 "�
 설정과 다운로드 기록은 기기 안에만 저장되며, 앱을 삭제하면 함께 삭제됩니다.
 
 **구독 (선택, Google Play 결제)**  
-서비스는 광고를 없애는 월 자동 갱신 구독을 판매합니다. 구독은 원하는 사용자만 하는 선택 사항입니다. 구독 결제는 Google Play 결제 시스템이 처리하며, 카드 번호 등 결제 정보는 Google이 처리하고 저희는 받지 않습니다. 앱은 Google Play 결제 라이브러리로 구독이 활성 상태인지(구매 내역)만 확인해 광고를 끄는 데 씁니다. 확인 결과는 기기 안에만 저장하며, 회사 서버로 보내지 않습니다. 구독 해지는 Google Play 스토어 > 결제 및 구독 > 구독에서 할 수 있습니다.
+서비스는 광고 제거 월 구독(상품 ID `video_downloader_premium`, 월 자동 갱신)을 판매합니다. 구독은 원하는 사용자만 하는 선택 사항입니다. 구독 결제는 Google Play 결제 시스템이 처리하며, 카드 번호 등 결제 정보는 Google이 처리하고 저희는 받지 않습니다. 앱은 Google Play 결제 라이브러리로 구독이 활성 상태인지(구매 내역)만 확인해 광고를 끄는 데 씁니다. 확인 결과는 기기 안에만 저장하며, 회사 서버로 보내지 않습니다. 구매가 이루어지면 Firebase Analytics가 구매 이벤트(상품, 가격, 통화)를 자동으로 수집할 수 있습니다(3항). 구독 해지는 Google Play 스토어 > 결제 및 정기 결제 > 정기 결제에서 할 수 있습니다.
 
 ---
 
@@ -59,23 +62,41 @@ moonkimvision("회사", "저희")은 몽땅 동영상 다운로더 앱(이하 "�
 
 ---
 
-### 3. 광고 (Google AdMob)
+### 3. 광고와 이용 통계 (Google AdMob · Firebase Analytics)
 
-서비스는 광고를 보여 주기 위해 Google AdMob을 사용합니다. 보상형 광고는 사용자가 직접 골랐을 때만 나옵니다. Google은 광고 게재·성과 측정·부정 행위 방지를 위해 다음 정보를 수집·처리할 수 있습니다.
+**광고 (Google AdMob)**  
+서비스는 전면 광고와 보상형 광고를 보여 주기 위해 Google AdMob을 사용합니다. 보상형 광고는 사용자가 직접 골랐을 때만 나옵니다. 광고 제거 구독 중에는 광고가 나오지 않습니다. Google은 광고 게재·성과 측정·부정 행위 방지를 위해 다음 정보를 수집·처리할 수 있습니다.
 
 - 광고 ID 등 기기 식별자
 - IP 주소와 이를 통한 대략적인 위치
 - 기기·앱 정보, 광고 노출·클릭 기록, 비정상 종료 등 진단 정보
 
-유럽경제지역(EEA)·영국·스위스 사용자에게는 처음 실행할 때 Google의 동의 도구(UMP)로 광고 개인정보 동의 화면이 표시되며, 설정의 "광고 개인정보 설정"에서 언제든지 선택을 바꿀 수 있습니다. 기기 설정에서 광고 ID를 재설정하거나 맞춤 광고를 끌 수도 있습니다.
-
 Google의 데이터 처리 방식은 [Google 개인정보처리방침](https://policies.google.com/privacy)과 [Google 파트너 사이트·앱 데이터 사용 방식](https://policies.google.com/technologies/partner-sites)을 참고하십시오.
+
+**이용 통계 (Google Firebase Analytics)**  
+앱이 어떻게 쓰이는지 파악하고 개선하기 위해 Google Firebase Analytics를 사용합니다. 다음 정보가 Google로 전송됩니다.
+
+- 앱 인스턴스 ID, 광고 ID 등 기기 식별자
+- 화면의 버튼 누름(화면 탭), 기능 사용, 영상 저장 횟수 같은 앱 사용 이벤트. 화면과 기능의 이름만 보냅니다.
+- 앱 안 다른 앱 홍보 카드의 노출·누름
+- 광고 제거 구독을 구매한 경우 구매 이벤트(상품, 가격, 통화)
+- 기기 모델, 운영체제 버전, 언어, 앱 버전, IP 주소로 추정한 국가·지역
+
+**영상이나 페이지의 주소, 영상 제목, 쿠키는 이용 통계에 넣지 않으며 Google에 보내지 않습니다.** 수집한 통계는 서비스 개선에만 쓰며 개인을 식별하는 데 쓰지 않습니다. Google의 처리 방식은 [Firebase 개인정보 보호 안내](https://firebase.google.com/support/privacy)를 참고하십시오.
+
+**맞춤 광고 거부 방법**  
+
+- 유럽경제지역(EEA)·영국·스위스 사용자에게는 처음 실행할 때 Google의 동의 도구(UMP)로 광고 개인정보 동의 양식이 표시됩니다. 앱의 설정 > "광고 개인정보 설정"에서 언제든지 선택을 바꿀 수 있습니다.
+- 모든 사용자는 기기 설정(설정 > Google > 광고 등)에서 광고 ID를 재설정하거나 삭제해 맞춤 광고를 끌 수 있습니다. 이 설정은 이용 통계에도 적용됩니다.
 
 ---
 
-### 4. 그 밖의 제3자 서비스
+### 4. 제3자 제공 및 이용 서비스
+
+서비스는 아래 목적으로만 다음 제3자 서비스에 정보를 보냅니다. 법령에 따른 요청이 있는 경우를 빼면 이 밖의 제3자에게 정보를 제공하지 않습니다.
 
 - Google AdMob — 광고 (3항)
+- Google Firebase Analytics — 이용 통계 (3항)
 - Google Play 결제 — 구독 결제 (1항)
 - Google Firebase(Firestore) — 실패 제보 임시 저장 (2항)
 - Anthropic Claude — 실패 제보 분석 (2항)
@@ -86,7 +107,7 @@ Google의 데이터 처리 방식은 [Google 개인정보처리방침](https://p
 
 ### 5. 이용자의 권리 (GDPR · CCPA)
 
-실패 제보에는 사용자를 알아볼 수 있는 정보가 들어가지 않아 개별 제보를 찾아 드리기 어려울 수 있으며, 모든 제보는 30일 뒤 자동으로 삭제됩니다. 궁금한 점은 아래 이메일로 문의해 주십시오. 광고와 관련된 데이터는 3항의 방법으로 동의를 바꾸거나 광고 ID를 재설정해 관리할 수 있습니다. 기기에 저장된 설정과 기록은 앱 데이터를 지우거나 앱을 삭제하면 삭제되며, `Movies/몽땅` 의 영상은 사용자가 직접 지울 수 있습니다. 구독의 해지와 환불은 Google Play 스토어 > 결제 및 구독 > 구독에서 할 수 있습니다.
+실패 제보에는 사용자를 알아볼 수 있는 정보가 들어가지 않아 개별 제보를 찾아 드리기 어려울 수 있으며, 모든 제보는 30일 뒤 자동으로 삭제됩니다. 궁금한 점은 아래 이메일로 문의해 주십시오. 광고와 이용 통계에 관련된 데이터는 3항의 방법으로 동의를 바꾸거나 광고 ID를 재설정해 관리할 수 있습니다. 기기에 저장된 설정과 기록은 앱 데이터를 지우거나 앱을 삭제하면 삭제되며, `Movies/몽땅` 의 영상은 사용자가 직접 지울 수 있습니다. 구독의 해지와 환불은 Google Play 스토어 > 결제 및 정기 결제 > 정기 결제에서 할 수 있습니다.
 
 **저희는 개인정보를 판매하지 않습니다.**
 
@@ -123,7 +144,7 @@ By using the Service, you agree to this policy.
 
 ### 1. Information Collection and Use
 
-**We do not collect personal information ourselves.** The Service has no sign-up or login, and apart from download failure reports you agree to send (Section 2), it does not send data to our servers. To keep the Service free, it shows ads, and our ad provider (Google AdMob) may collect the information described in Section 3.
+**We do not collect personal information ourselves.** The Service has no sign-up or login, and apart from download failure reports you agree to send (Section 2), it does not send data to our servers. To keep the Service free, it shows ads, and to improve the app it uses usage statistics; our ad provider (Google AdMob) and analytics tool (Google Firebase Analytics) may collect the information described in Section 3.
 
 **Downloaded videos**  
 Downloaded videos are **saved only in the `Movies/몽땅` folder on your device** and are never uploaded or sent to our servers or anywhere else. They stay in that folder until you delete them.
@@ -134,6 +155,9 @@ Cookies from websites you open in the Service's browser are used only for the do
 **Notifications (POST_NOTIFICATIONS) · Background downloads (FOREGROUND_SERVICE)**  
 Used only to keep downloads running after you leave the app and to show progress and completion in a notification.
 
+**Internet (INTERNET) · Advertising ID (AD_ID)**  
+Used only to download videos, load ads, and send usage statistics (Section 3).
+
 **Links shared to the app**  
 Links you send to the app with "Share" are used only to find videos and are never sent to us.
 
@@ -141,7 +165,7 @@ Links you send to the app with "Share" are used only to find videos and are neve
 Settings and download history are stored only on your device and are deleted when you uninstall the app.
 
 **Subscription (optional, Google Play Billing)**  
-The Service sells a monthly, auto-renewing subscription that removes ads. The subscription is optional. Payments are processed by Google Play Billing; card numbers and other payment details are handled by Google and are never received by us. The app uses the Google Play Billing Library only to check whether your subscription is active (purchase history) so it can turn off ads. The result is stored only on your device and is never sent to our servers. You can cancel the subscription in the Google Play Store under Payments & subscriptions > Subscriptions.
+The Service sells a monthly, auto-renewing Remove Ads subscription (product ID `video_downloader_premium`). The subscription is optional. Payments are processed by Google Play Billing; card numbers and other payment details are handled by Google and are never received by us. The app uses the Google Play Billing Library only to check whether your subscription is active (purchase history) so it can turn off ads. The result is stored only on your device and is never sent to our servers. When a purchase is made, Firebase Analytics may automatically collect the purchase event (product, price, currency) (Section 3). You can cancel the subscription in the Google Play Store under Payments & subscriptions > Subscriptions.
 
 ---
 
@@ -163,23 +187,41 @@ Reports are stored on Google Firebase (Firestore) servers; we move them off the 
 
 ---
 
-### 3. Advertising (Google AdMob)
+### 3. Advertising and Analytics (Google AdMob · Firebase Analytics)
 
-The Service uses Google AdMob to show ads. Rewarded ads appear only when you choose to watch one. Google may collect and process the following to serve and measure ads and to prevent fraud:
+**Advertising (Google AdMob)**  
+The Service uses Google AdMob to show interstitial and rewarded ads. Rewarded ads appear only when you choose to watch one. No ads are shown while you have the Remove Ads subscription. Google may collect and process the following to serve and measure ads and to prevent fraud:
 
 - Device identifiers such as the advertising ID
 - IP address and approximate location derived from it
 - Device and app information, ad impressions and clicks, and diagnostics such as crash logs
 
-Users in the European Economic Area, the UK, and Switzerland are shown an ad privacy consent message through Google's consent tool (UMP) on first launch and can change their choice at any time under "Ad privacy settings" in Settings. You can also reset your advertising ID or opt out of personalized ads in your device settings.
-
 For how Google handles this data, see the [Google Privacy Policy](https://policies.google.com/privacy) and [How Google uses information from sites or apps that use our services](https://policies.google.com/technologies/partner-sites).
+
+**Usage Statistics (Google Firebase Analytics)**  
+We use Google Firebase Analytics to understand how the app is used and to improve it. The following is sent to Google:
+
+- Device identifiers such as the app instance ID and advertising ID
+- App usage events such as button taps on screens, feature use, and the number of videos saved. Only the names of screens and features are sent.
+- Impressions and taps on in-app cards promoting our other apps
+- If you buy the Remove Ads subscription, the purchase event (product, price, currency)
+- Device model, OS version, language, app version, and country/region estimated from your IP address
+
+**Video or page addresses, video titles, and cookies are never included in usage statistics or sent to Google.** Statistics are used only to improve the Service and never to identify individuals. For how Google handles this data, see [Privacy and Security in Firebase](https://firebase.google.com/support/privacy).
+
+**How to opt out of personalized ads**  
+
+- Users in the European Economic Area, the UK, and Switzerland are shown an ad privacy consent form through Google's consent tool (UMP) on first launch, and can change their choice at any time under Settings > "Ad privacy settings" in the app.
+- Any user can reset or delete the advertising ID in the device settings (for example, Settings > Google > Ads) to opt out of personalized ads. You can reset your advertising ID at any time; this also applies to usage statistics.
 
 ---
 
-### 4. Other Third-Party Services
+### 4. Sharing with Third Parties and Services Used
+
+The Service sends information to the following third-party services only for the purposes listed. Except where required by law, we do not provide information to any other third party.
 
 - Google AdMob — advertising (Section 3)
+- Google Firebase Analytics — usage statistics (Section 3)
 - Google Play Billing — subscription payments (Section 1)
 - Google Firebase (Firestore) — temporary storage of failure reports (Section 2)
 - Anthropic Claude — analysis of failure reports (Section 2)
@@ -190,7 +232,7 @@ When downloading, the Service communicates directly with the servers of the webs
 
 ### 5. Your Rights (GDPR · CCPA)
 
-Failure reports contain nothing that identifies you, so we may not be able to find an individual report, and all reports are deleted automatically after 30 days. For any questions, contact us at the email below. Advertising-related data can be managed by changing your consent or resetting your advertising ID as described in Section 3. Settings and history stored on your device are deleted when you clear the app's data or uninstall the app, and you can delete the videos in `Movies/몽땅` yourself. You can cancel or request a refund for the subscription in the Google Play Store under Payments & subscriptions > Subscriptions.
+Failure reports contain nothing that identifies you, so we may not be able to find an individual report, and all reports are deleted automatically after 30 days. For any questions, contact us at the email below. Advertising and analytics data can be managed by changing your consent or resetting your advertising ID as described in Section 3. Settings and history stored on your device are deleted when you clear the app's data or uninstall the app, and you can delete the videos in `Movies/몽땅` yourself. You can cancel or request a refund for the subscription in the Google Play Store under Payments & subscriptions > Subscriptions.
 
 **We do not sell personal information.**
 
