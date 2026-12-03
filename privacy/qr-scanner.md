@@ -19,7 +19,7 @@ moonkimvision("회사", "저희")은 QR 스캐너 앱(이하 "서비스")을 무
 
 ### 1. 수집하는 정보
 
-**저희는 의견 보내기에 직접 적은 이메일 주소를 빼면 이름·이메일·전화번호 같은 개인정보를 받지 않습니다.** 서비스에는 회원가입·로그인이 없습니다. 화면 하단에 배너 광고가 하나 있습니다(4번).
+**저희는 의견 보내기에 직접 적은 이메일 주소를 빼면 이름·이메일·전화번호 같은 개인정보를 받지 않습니다.** 서비스에는 회원가입·로그인이 없습니다. 광고는 하단 배너, 가끔 나오는 전면 광고, 직접 눌러야 나오는 선택형 보상 광고가 있습니다(4번).
 
 **기기 안에만 저장되는 정보**  
 스캔·생성한 코드 기록, 즐겨찾기, 선물함(코드펫·장비·도감)은 **기기 내부 저장소에만 저장**되며 서버로 보내지 않습니다. 앱을 삭제하면 함께 삭제됩니다.
@@ -65,7 +65,13 @@ QR 코드 안의 링크는 사용자가 "열기"를 누를 때만 브라우저�
 
 ### 4. 광고와 이용 통계 (Google AdMob · Firebase Analytics)
 
-스캔·만들기·기록·선물함 화면 하단에 Google AdMob 배너 광고를 하나 보여 줍니다. 스캔 결과 화면과 선물 열기 화면에는 광고가 없습니다. Google은 광고 게재·성과 측정·부정 행위 방지를 위해 다음 정보를 수집·처리할 수 있습니다.
+Google AdMob 광고를 다음과 같이 보여 줍니다.
+
+- **배너 광고:** 스캔·만들기·기록·선물함 화면 하단에 하나씩 있습니다.
+- **전면 광고:** 포획 결과 시트나 합성 결과 창을 닫을 때 가끔 나옵니다. 두 번째 실행부터 나오고, 처음 몇 번의 결과에는 나오지 않으며, 최소 3분 간격을 둡니다.
+- **보상형 광고:** 오늘의 선물에서 "2배 받기"를 직접 눌렀을 때만 나오는 선택 광고입니다(하루 한 번). 보지 않아도 기본 선물은 받습니다.
+
+결과 창이 열려 있는 동안과 선물 열기 화면에는 광고가 없습니다. Google은 광고 게재·성과 측정·부정 행위 방지를 위해 다음 정보를 수집·처리할 수 있습니다.
 
 - 광고 ID 등 기기 식별자
 - IP 주소와 이를 통한 대략적인 위치
@@ -138,7 +144,7 @@ By using the Service, you agree to this policy.
 
 ### 1. Information Collection and Use
 
-**Apart from an email address you choose to enter when sending feedback, we do not ask for personal information such as your name, email, or phone number.** The Service has no sign-up and no login. It shows one banner ad at the bottom of the screen (section 4).
+**Apart from an email address you choose to enter when sending feedback, we do not ask for personal information such as your name, email, or phone number.** The Service has no sign-up and no login. Ads consist of a bottom banner, an occasional full-screen (interstitial) ad, and an optional rewarded ad that plays only when you tap for it (section 4).
 
 **Stored only on your device**  
 Your scan and creation history, favorites, and gift box (Code Pets, items, collection) are **stored only on your device** and are never sent to our servers. They are deleted when you uninstall the app.
@@ -184,7 +190,13 @@ Code recognition uses ML Kit barcode scanning from Google Play services. Images 
 
 ### 4. Advertising and Analytics (Google AdMob · Firebase Analytics)
 
-The Scan, Create, History, and Gift box screens show one Google AdMob banner ad at the bottom. There are no ads on the scan result sheet or the gift opening screen. Google may collect and process the following to serve and measure ads and to prevent fraud:
+We show Google AdMob ads as follows.
+
+- **Banner ads:** The Scan, Create, History, and Gift box screens each show one banner ad at the bottom.
+- **Interstitial ads:** A full-screen ad appears occasionally when you close the catch result sheet or the fusion result window. It starts from the second launch, does not appear for your first few results, and is shown at least 3 minutes apart.
+- **Rewarded ads:** An optional ad that plays only when you tap "Get 2x" on the daily gift (once a day). You receive the basic gift even if you do not watch it.
+
+There are no ads while a result window is open or on the gift opening screen. Google may collect and process the following to serve and measure ads and to prevent fraud:
 
 - Device identifiers such as the advertising ID
 - IP address and approximate location derived from it
