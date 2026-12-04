@@ -74,6 +74,10 @@ markdown: kramdown
 highlighter: rouge
 permalink: /posts/:slug/
 
+# 포함 경로 (밑줄로 시작해도 _site 에 복사)
+include:
+  - _headers
+
 # 제외 경로
 exclude:
   - Gemfile

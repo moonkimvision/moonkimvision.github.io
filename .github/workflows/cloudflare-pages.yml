@@ -1,0 +1,49 @@
+name: Deploy to Cloudflare Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: cloudflare-pages
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      HAS_CF: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+
+      - name: Install gems
+        run: bundle install
+
+      - name: Build Jekyll
+        env:
+          JEKYLL_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: JEKYLL_ENV=production bundle exec jekyll build
+
+      - name: Check build output
+        run: python3 _tests/check_site_build.py _site
+
+      - name: Skip deploy (no Cloudflare secret)
+        if: env.HAS_CF != 'true'
+        run: echo "::warning::CLOUDFLARE_API_TOKEN secret is not set; skipping Cloudflare Pages deploy."
+
+      - name: Deploy to Cloudflare Pages
+        if: env.HAS_CF == 'true'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          preCommands: wrangler pages project list | grep -q moonkimvision || wrangler pages project create moonkimvision --production-branch=main
+          command: pages deploy _site --project-name=moonkimvision --branch=main
