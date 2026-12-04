@@ -1,6 +1,6 @@
 # moonkimvision.github.io
 
-Jekyll 기반 GitHub Pages 블로그.  
+Jekyll 로 빌드해 Cloudflare Pages 에 올리는 블로그 (`https://moonkimvision.com`).  
 앱 스토어(Google Play 등) 제출 시 필요한 **개인정보처리방침**, **이용약관** 등 정책 페이지와 일반 블로그 포스트를 호스팅한다.
 
 ---
@@ -9,9 +9,10 @@ Jekyll 기반 GitHub Pages 블로그.
 
 | 항목 | 내용 |
 |------|------|
-| 빌드 | Jekyll (GitHub Pages 네이티브 지원) |
-| 호스팅 | GitHub Pages — `main` 브랜치 push 시 자동 배포 |
-| 도메인 | `https://moonkimvision.com` (가비아 구매, 루트 `CNAME` 파일로 연결. 옛 `moonkimvision.github.io` 주소는 자동 리다이렉트) |
+| 빌드 | Jekyll (`github-pages` gem, `JEKYLL_ENV=production`) — GitHub Actions 에서 빌드 |
+| 호스팅 | Cloudflare Pages — `main` 푸시 시 GitHub Actions(`.github/workflows/cloudflare-pages.yml`)가 빌드·업로드 (프로젝트 이름 `moonkimvision`) |
+| 도메인 | `https://moonkimvision.com` (가비아 구매. DNS 는 Cloudflare 가 관리하고, 가비아는 네임서버만 Cloudflare 것으로 둔다. Pages 프로젝트 Custom domains 에 `moonkimvision.com`·`www.moonkimvision.com` 연결. 루트 `CNAME` 파일은 옛 GitHub Pages 용으로 남겨 둔 것이라 Cloudflare 에는 영향 없음) |
+| 저장소 | `moonkimvision/moonkimvision.github.io` — 비공개. 이름은 게임 저장소의 배포 워크플로가 쓰니 바꾸지 않는다. 비공개 전환 뒤 옛 `moonkimvision.github.io` 주소는 없다(리다이렉트도 없음) |
 
 ---
 
@@ -19,7 +20,8 @@ Jekyll 기반 GitHub Pages 블로그.
 
 ```
 /
-├── CNAME                # 사용자 도메인 (moonkimvision.com)
+├── CNAME                # 옛 GitHub Pages 용 도메인 파일 (Cloudflare 에는 영향 없음, 되돌릴 때 대비해 유지)
+├── _headers             # Cloudflare Pages 헤더 규칙 (pages.dev 주소 noindex)
 ├── _config.yml          # Jekyll 전역 설정
 ├── _data/
 │   ├── characters.yml   # 캐릭터 그룹 목록 (상단 메뉴 '캐릭터' /characters/, 프로필 레이아웃·카드·말풍선이 읽음)
@@ -90,6 +92,9 @@ bundle exec jekyll serve --livereload
 
 # 빌드만
 bundle exec jekyll build
+
+# 배포와 같은 빌드 + 검사 (GoatCounter·AdSense 는 production 에서만 들어감)
+JEKYLL_ENV=production bundle exec jekyll build && python _tests/check_site_build.py _site
 ```
 
 ---
@@ -112,6 +117,7 @@ bundle exec jekyll build
 ### 게임 추가
 - 게임은 각자 비공개 저장소(예: `moonkimvision/yutnori`)에 두고, `main` push 시 GitHub Actions 가 이 저장소의 `games/<id>/` 로 복사·커밋한다 → `https://moonkimvision.com/games/<id>/`.
 - 게임 저장소에 `.github/workflows/deploy.yml`(yutnori 저장소 것 복사, 경로만 바꿈)과 Secret `SITE_DEPLOY_KEY`(이 저장소 Deploy key 의 짝, 쓰기 허용)를 둔다. 배포 키는 저장소마다 따로 만든다.
+- 게임 저장소가 이 저장소에 푸시한 커밋도 `main` 푸시라 같은 `cloudflare-pages.yml` 워크플로로 빌드·배포된다 (따로 할 일 없음).
 - `_data/games.yml` 에 항목 추가 (썸네일 `assets/images/games/<id>.webp`, 쌍둥이 한마디). 목록은 `/apps/#web` 에 나온다.
 
 ### 블로그 포스트
@@ -137,8 +143,15 @@ date: YYYY-MM-DD      # 포스트만
 
 ## 배포
 
-`main` 브랜치에 push하면 GitHub Pages가 자동으로 Jekyll 빌드 후 배포한다.  
-별도 CI/CD 설정 불필요.
+`main` 브랜치에 푸시하면 GitHub Actions `Deploy to Cloudflare Pages`(`.github/workflows/cloudflare-pages.yml`)가 돈다.
+
+1. Ruby 3.3 + `bundle install` → `JEKYLL_ENV=production bundle exec jekyll build`
+2. `python3 _tests/check_site_build.py _site` — 필수 파일(`index.html`·`404.html`·`ads.txt`·`app-ads.txt`·정책 페이지·`sitemap.xml`·`feed.xml`·`_headers`), production 빌드 여부(GoatCounter), Cloudflare 한도(파일 20,000개, 파일당 25 MiB)를 검사
+3. `wrangler pages deploy _site --project-name=moonkimvision --branch=main` (직접 업로드, 프로젝트가 없으면 처음 한 번 만든다)
+
+- GitHub Secret: `CLOUDFLARE_API_TOKEN`(Account › Cloudflare Pages › Edit 권한), `CLOUDFLARE_ACCOUNT_ID`. 값은 저장소·문서에 쓰지 않는다. 토큰 Secret 이 없으면 빌드·검사만 하고 배포는 경고와 함께 건너뛴다.
+- pages.dev 주소: `https://moonkimvision.pages.dev` (배포마다 `https://<해시>.moonkimvision.pages.dev` 도 생김). 루트 `_headers` 가 pages.dev 주소에만 `X-Robots-Tag: noindex` 를 붙여 검색 중복을 막는다. Jekyll 은 `_` 로 시작하는 파일을 빼므로 `_config.yml` 의 `include` 에 `_headers` 가 있어야 한다.
+- 없는 주소는 루트 `404.html` 이 404 로 나간다. 푸시가 곧 공개다.
 
 ---
 
